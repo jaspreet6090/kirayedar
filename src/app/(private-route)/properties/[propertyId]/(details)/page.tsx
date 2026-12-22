@@ -9,7 +9,7 @@ export async function generateMetadata(props: Props) {
   const { propertyId } = params;
 
   return {
-    title: `Property ${propertyId}`,
+    title: "Property",
     description: `Details for property with ID ${propertyId}`,
     layout: null,
   };
