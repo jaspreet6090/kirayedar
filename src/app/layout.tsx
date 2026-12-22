@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/providers/theme-provider";
 import TanstackProvider from "@/providers/tanstack-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -69,6 +70,12 @@ export default function RootLayout({
         </ThemeProvider>
         <Toaster position="top-center" richColors />
         <Analytics />
+        {/* Footfall (footfall.jaspreet.dev): cookie-free analytics. Skips localhost by default. */}
+        <Script
+          src="https://footfall.jaspreet.dev/script.js"
+          data-site="kirayedar.jaspreet.dev"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
