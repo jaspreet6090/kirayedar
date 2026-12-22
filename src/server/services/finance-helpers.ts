@@ -116,7 +116,10 @@ export async function sumOf(model: Model<any>, match: Record<string, unknown>, f
   return round2(rows[0]?.total ?? 0);
 }
 
-/** Envelope plus the payload's fields repeated at the top level (several hooks read them there). */
-export function flat<T extends Record<string, unknown>>(c: Context, payload: T, message = "Success") {
+/**
+ * Envelope plus the payload's fields repeated at the top level (several hooks read them there).
+ * Annotated `: Response` for the same reason as the helpers in lib/http.ts.
+ */
+export function flat<T extends Record<string, unknown>>(c: Context, payload: T, message = "Success"): Response {
   return c.json({ statusCode: 200, success: true, message, code: 200, data: payload, ...payload });
 }

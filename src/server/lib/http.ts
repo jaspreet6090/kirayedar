@@ -22,11 +22,22 @@ export const conflict = (message: string) => new HttpError(409, message);
  * The response envelope the frontend expects (src/types/TApiResponse.d.ts):
  * { statusCode, success, message, code, data }
  */
-export function ok<T>(c: Context, data: T, message: string | null = "Success", status: ContentfulStatusCode = 200) {
+/*
+ * These helpers are annotated `: Response` on purpose. Left to inference, the return type is Hono's
+ * typed JSON response over a generic `T` and every status code, which TypeScript cannot write out
+ * as a declaration: the incremental type check in `next build` ran out of memory on it.
+ */
+export function ok<T>(
+  c: Context,
+  data: T,
+  message: string | null = "Success",
+  status: ContentfulStatusCode = 200
+): Response {
   return c.json({ statusCode: status, success: true, message, code: status, data }, status);
 }
 
-export const created = <T>(c: Context, data: T, message = "Created successfully") => ok(c, data, message, 201);
+export const created = <T>(c: Context, data: T, message = "Created successfully"): Response =>
+  ok(c, data, message, 201);
 
 /** Envelope for paginated lists: data is the array, plus page counters at the top level. */
 export function paginated<T>(
@@ -36,7 +47,7 @@ export function paginated<T>(
   limit: number,
   totalCount: number,
   extra: Record<string, unknown> = {}
-) {
+): Response {
   return c.json({
     statusCode: 200,
     success: true,
