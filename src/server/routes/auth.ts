@@ -22,7 +22,7 @@ async function issueOtp(to: string, purpose: "signup" | "reset") {
   const heading = purpose === "signup" ? "Verify your email" : "Reset your password";
   await sendMail({
     to,
-    subject: `${code} is your InnControl code`,
+    subject: `${code} is your Kirayedar code`,
     html: emailLayout(
       heading,
       `<p>Your one-time code is:</p><p style="font-size:28px;letter-spacing:6px;font-weight:bold">${code}</p><p>It expires in 10 minutes. If you did not request this, you can ignore this email.</p>`

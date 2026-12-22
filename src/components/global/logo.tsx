@@ -11,7 +11,7 @@ export default function Logo() {
                 height={100}
                 className="w-7 h-7 object-contain object-top"
             />
-            <h1 className="font-medium text-lg tracking-wide">inncontrol</h1>
+            <h1 className="font-medium text-lg tracking-wide">kirayedar</h1>
         </>
     );
 }

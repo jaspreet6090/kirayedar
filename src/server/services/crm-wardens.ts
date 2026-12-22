@@ -61,9 +61,9 @@ export async function sendWardenWelcome(opts: {
       : "Use “Forgot password” on the sign-in page to set your password.";
     await sendMail({
       to: opts.to,
-      subject: `You now have access to ${property?.name ?? "a property"} on InnControl`,
+      subject: `You now have access to ${property?.name ?? "a property"} on Kirayedar`,
       html: emailLayout(
-        "Welcome to InnControl",
+        "Welcome to Kirayedar",
         `<p>Hi ${escapeHtml(opts.name)},</p><p>You have been added as a warden for <b>${escapeHtml(
           property?.name ?? "a property"
         )}</b>${signIn}.</p><p>${how}</p>`

@@ -9,8 +9,8 @@ import { Analytics } from "@vercel/analytics/next";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "InnControl",
-  description: "InnControl is a platform for hostel management",
+  title: "Kirayedar",
+  description: "Kirayedar helps hostel, PG and flat owners manage beds, tenants and rent in one place.",
 };
 
 export default function RootLayout({

@@ -1,4 +1,4 @@
-# InnControl backend: setup, data restore and deployment
+# Kirayedar backend: setup, data restore and deployment
 
 The API lives inside this Next.js app:
 
@@ -14,7 +14,7 @@ The frontend and the API deploy together as one Vercel project on one domain, so
 
 ## 1. Create your own MongoDB Atlas database (free)
 
-1. Go to <https://cloud.mongodb.com>, sign in, and create a **Project**, for example `inncontrol`.
+1. Go to <https://cloud.mongodb.com>, sign in, and create a **Project**, for example `kirayedar`.
 2. **Create a cluster** and choose the free **M0** tier. Pick the region nearest your users (for India: Mumbai, `ap-south-1`).
 3. **Database Access → Add New Database User**: choose password authentication with a long random password, and give it the role *Read and write to any database*.
 4. **Network Access → Add IP Address → Allow access from anywhere** (`0.0.0.0/0`). Vercel servers have no fixed IP, so this is required. The password is what protects the database.
@@ -28,18 +28,18 @@ The backup taken on 2026-12-21 from the old cluster is outside the repo, at:
 It contains tenants' personal data. Keep it private and never commit it.
 
 The dump has three databases: `Property` (production), `Property_test` (test copy) and `whatsapp` (not used by this app).
-Restore production into a database named `inncontrol`, keeping the original indexes:
+Restore production into a database named `kirayedar`, keeping the original indexes:
 
 ```bash
-mongorestore --uri="mongodb+srv://<user>:<password>@<cluster>.mongodb.net/" --nsInclude='Property.*' --nsFrom='Property.*' --nsTo='inncontrol.*' ~/Documents/GitHub/prsnl/inncontrol-db-backup/2026-12-21/dump
+mongorestore --uri="mongodb+srv://<user>:<password>@<cluster>.mongodb.net/" --nsInclude='Property.*' --nsFrom='Property.*' --nsTo='kirayedar.*' ~/Documents/GitHub/prsnl/inncontrol-db-backup/2026-12-21/dump
 ```
 
 `mongorestore` comes from `brew install mongodb/brew/mongodb-database-tools`, which is already installed on this Mac.
-To also bring the test copy, run it again with `Property_test` in place of `Property` and a different target name, such as `inncontrol_test`.
+To also bring the test copy, run it again with `Property_test` in place of `Property` and a different target name, such as `kirayedar_test`.
 
 Existing owners keep their passwords: passwords are bcrypt hashes and the new login checks them the same way.
 
-**Optional: let two properties record the same CRM lead.** The original database made a lead's phone number and email unique across *all* properties. Two hostels therefore can't save the same customer, and leads without an email clash with each other. To scope uniqueness to each property, run this in Atlas → Collections → `inncontrol` → **Open MongoDB Shell** (`mongosh`):
+**Optional: let two properties record the same CRM lead.** The original database made a lead's phone number and email unique across *all* properties. Two hostels therefore can't save the same customer, and leads without an email clash with each other. To scope uniqueness to each property, run this in Atlas → Collections → `kirayedar` → **Open MongoDB Shell** (`mongosh`):
 
 ```js
 db.leads.dropIndex("phoneNumber_1"); db.leads.dropIndex("email_1");
@@ -53,7 +53,7 @@ db.leads.createIndex({ propertyId: 1, email: 1 }, { unique: true, partialFilterE
 cp .env.example .env.local
 ```
 
-Fill in `MONGODB_URI`, `MONGODB_DB=inncontrol`, `JWT_SECRET` and `CRON_SECRET`. Generate each secret with `openssl rand -hex 32`. Then:
+Fill in `MONGODB_URI`, `MONGODB_DB=kirayedar`, `JWT_SECRET` and `CRON_SECRET`. Generate each secret with `openssl rand -hex 32`. Then:
 
 ```bash
 npm install
@@ -64,18 +64,18 @@ Open <http://localhost:3000>. The API answers at <http://localhost:3000/api/heal
 
 ## 4. Deploy on Vercel
 
-1. Push the branch to GitHub and import the repo at <https://vercel.com/new>. If the existing `inncontrol` Vercel project is already connected to this repo, keep using it.
-2. **Settings → Environment Variables**: add everything from `.env.example`: `MONGODB_URI`, `MONGODB_DB`, `JWT_SECRET`, `CRON_SECRET` and `NEXT_PUBLIC_HOSTED_URL` (your site's address, e.g. `https://inncontrol.jaspreet.dev`) at minimum. Remove any old `NEXT_PUBLIC_API_BASE` that points to `server.inncontrol.in`.
+1. Push the branch to GitHub and import the repo at <https://vercel.com/new>. Name the new Vercel project `kirayedar`, so its default address is `kirayedar.vercel.app` if that name is free.
+2. **Settings → Environment Variables**: add everything from `.env.example`: `MONGODB_URI`, `MONGODB_DB`, `JWT_SECRET`, `CRON_SECRET` and `NEXT_PUBLIC_HOSTED_URL` (your site's address, e.g. `https://kirayedar.jaspreet.dev`) at minimum. Remove any old `NEXT_PUBLIC_API_BASE` that points to `server.inncontrol.in`.
 3. Redeploy. `vercel.json` registers a daily cron (`/api/cron/daily` at 00:30 UTC, which is 06:00 IST). It adds each tenant's monthly rent charge on their rent day, refreshes every active stay's balance and saves the monthly occupancy stats. Vercel sends `CRON_SECRET` with the request automatically. If a run fails, the next run also bills the days it missed (up to 31 days back). Days already billed are never billed again, so a rent charge you delete stays deleted.
 4. **Run the cron once right after the first deploy**: Vercel → your project → **Settings → Cron Jobs** → **Run** next to `/api/cron/daily`. That run bills any rent days since 20 Dec 2026, when the old backend stopped, and recalculates every current stay's balance. Until it runs, the guest lists show the balances the old backend saved.
 
 > **How balances work now.** A stay's balance = all its charges (rent dues, electricity, fines…) − rent and adjustment payments. Security deposits are held separately and never reduce it. The **Dues** column now shows the tenant's *total* outstanding amount, not just the current month. Records from the old backend are read with its own rules, so nothing is counted twice.
 
-### Custom domain: inncontrol.jaspreet.dev
+### Custom domain: kirayedar.jaspreet.dev
 
-1. Vercel project → **Settings → Domains → Add** `inncontrol.jaspreet.dev`.
-2. At your DNS provider for `jaspreet.dev`, add a **CNAME** record: name `inncontrol`, value `cname.vercel-dns.com` (Vercel shows the exact value).
-3. Wait for Vercel to show the domain as valid. `inncontrol.vercel.app` keeps working too, and no code change is needed for either.
+1. Vercel project → **Settings → Domains → Add** `kirayedar.jaspreet.dev`.
+2. At your DNS provider for `jaspreet.dev`, add a **CNAME** record: name `kirayedar`, value `cname.vercel-dns.com` (Vercel shows the exact value).
+3. Wait for Vercel to show the domain as valid. The project's `.vercel.app` address keeps working too, and no code change is needed for either.
 
 ## 5. Optional services
 

@@ -11,7 +11,7 @@ export async function sendMail(opts: {
   attachments?: MailAttachment[];
 }) {
   const key = process.env.RESEND_API_KEY;
-  const from = process.env.MAIL_FROM || "InnControl <onboarding@resend.dev>";
+  const from = process.env.MAIL_FROM || "Kirayedar <onboarding@resend.dev>";
   const to = Array.isArray(opts.to) ? opts.to : [opts.to];
 
   if (!key) {
@@ -50,7 +50,7 @@ export function emailLayout(title: string, body: string) {
   <div style="max-width:560px;margin:24px auto;background:#fff;border-radius:8px;padding:24px">
     <h2 style="margin:0 0 16px;color:#111">${title}</h2>
     <div style="color:#333;font-size:14px;line-height:1.6">${body}</div>
-    <p style="margin-top:24px;color:#888;font-size:12px">Sent by InnControl</p>
+    <p style="margin-top:24px;color:#888;font-size:12px">Sent by Kirayedar</p>
   </div></body></html>`;
 }
 

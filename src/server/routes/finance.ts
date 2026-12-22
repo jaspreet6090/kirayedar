@@ -536,7 +536,7 @@ r.post("/expense/add", async (c) => {
   if (bill && !/^image\/|^application\/pdf$/.test(bill.type || "")) {
     throw badRequest("Bill must be an image or a PDF");
   }
-  const billImage = bill ? await uploadFile(bill, "inncontrol/expenses") : null;
+  const billImage = bill ? await uploadFile(bill, "kirayedar/expenses") : null;
 
   if (customName) {
     const ownerId = property.createdBy ?? user._id;

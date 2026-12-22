@@ -48,7 +48,7 @@ export async function buildDuesReportPdf(opts: {
 }): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.setTitle(`Outstanding dues - ${safe(opts.propertyName)}`);
-  doc.setProducer("InnControl");
+  doc.setProducer("Kirayedar");
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const gray = rgb(0.4, 0.4, 0.4);

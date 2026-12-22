@@ -1,7 +1,7 @@
 import Main from "./_components/main";
 
 export const metadata = {
-  title: "Financials - InnControl",
+  title: "Financials - Kirayedar",
 };
 
 export default function Finance() {

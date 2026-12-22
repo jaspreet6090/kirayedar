@@ -9,7 +9,7 @@ const r = new Hono<AppEnv>();
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
 const MAX_PROMPT_CHARS = 30_000;
 
-const SYSTEM_PROMPT = `You are the analytics assistant inside InnControl, a hostel/PG/flat management dashboard.
+const SYSTEM_PROMPT = `You are the analytics assistant inside Kirayedar, a hostel/PG/flat management dashboard.
 The owner sends their property's details and dashboard metrics and asks for a report.
 Answer only about the property data provided. Base every number on that data; if something cannot be
 calculated from it, say so instead of estimating. Reply in GitHub-flavoured Markdown with short sections

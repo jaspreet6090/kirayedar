@@ -18,7 +18,7 @@ export async function connectDB() {
 
     cache.promise = mongoose
       .connect(uri, {
-        dbName: process.env.MONGODB_DB || "inncontrol",
+        dbName: process.env.MONGODB_DB || "kirayedar",
         bufferCommands: false,
         // Indexes come from the restored dump (same names/options as the original DB).
         // Auto-creating them from the schemas would clash with those on name/options.

@@ -88,7 +88,7 @@ async function readBody(c: Context<AppEnv>): Promise<{ body: Record<string, unkn
 }
 
 async function uploadRoomImages(files: File[]) {
-  const urls = await Promise.all(files.map((f) => uploadFile(f, "inncontrol/rooms")));
+  const urls = await Promise.all(files.map((f) => uploadFile(f, "kirayedar/rooms")));
   return urls.map((url) => ({ url, label: "" }));
 }
 

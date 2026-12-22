@@ -7,7 +7,7 @@ const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
  * Uploads a file to Cloudinary with a signed request (no SDK). Needs CLOUDINARY_CLOUD_NAME,
  * CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET. Returns the https URL.
  */
-export async function uploadFile(file: File, folder = "inncontrol"): Promise<string> {
+export async function uploadFile(file: File, folder = "kirayedar"): Promise<string> {
   const cloud = process.env.CLOUDINARY_CLOUD_NAME;
   const apiKey = process.env.CLOUDINARY_API_KEY;
   const apiSecret = process.env.CLOUDINARY_API_SECRET;

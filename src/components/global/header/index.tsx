@@ -82,7 +82,7 @@ export default function Header({ fullView = true, varient }: { fullView?: boolea
         </Link>
         {/* <PropertyBreadcrumb /> */}
         <div className="flex items-center gap-1 lg:gap-4">
-          {/* Owner Guide: why and how to use InnControl. Not shown on the tenant QR pages. */}
+          {/* Owner Guide: why and how to use Kirayedar. Not shown on the tenant QR pages. */}
           {varient !== "public-property-route" && (
             <Button
               asChild

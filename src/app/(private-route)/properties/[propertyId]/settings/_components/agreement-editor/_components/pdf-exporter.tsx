@@ -22,12 +22,12 @@ export function PdfExporter({
   content,
   filename = "agreement",
   headerInfo = {
-    title: "Takeshi's Castle",
-    subtitle: `2755 Ohio street \n Springfield, OH 45503`,
+    title: "Tenant Agreement",
+    subtitle: "",
     date: new Date().toLocaleDateString(),
     documentNumber: "DOC-001",
   },
-  companyName = "Inncontrol Pvt. Ltd.",
+  companyName = "",
   signatureLabel = "Tenant's Signature",
 }: PdfExporterProps) {
   const [isExporting, setIsExporting] = useState(false);
@@ -73,9 +73,9 @@ export function PdfExporter({
       // Add metadata
       pdf.setProperties({
         title: headerInfo.title || filename,
-        subject: "Agreement for tenants by Inncontrol Pvt. Ltd.",
+        subject: companyName ? `Tenant agreement for ${companyName}` : "Tenant agreement",
         author: companyName,
-        creator: "Inncontrol Pvt. Ltd.",
+        creator: "Kirayedar",
       });
 
       // Create content container for rendering
@@ -368,7 +368,7 @@ export function PdfExporter({
         pdf.setFontSize(7);
         pdf.setFont("helvetica", "bold");
         pdf.setTextColor(80, 80, 80);
-        pdf.text(companyName, margin, footerTopY + 4);
+        if (companyName) pdf.text(companyName, margin, footerTopY + 4);
 
         // Page number (center)
         const pageText = `Page ${pageNum} of ${totalPages}`;

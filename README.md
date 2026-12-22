@@ -1,9 +1,9 @@
-# InnControl
+# Kirayedar
 
 **Property management for hostels, PGs and rental flats.** Owners map their buildings floor by floor, room by room and bed by bed. They check tenants in and out, collect rent, track dues and expenses, email reminders and statements, run the mess menu, and give staff (wardens) limited access.
 
-- **Live:** <https://inncontrol.vercel.app> (moving to `inncontrol.jaspreet.dev`)
-- **For property owners:** the in-app **Owner Guide** at [`/guide`](src/app/guide/page.tsx) explains what InnControl does and how to start. It is linked from the top-right corner of every page.
+- **Live:** `kirayedar.jaspreet.dev` once deployed (see [Deploying](#deploying))
+- **For property owners:** the in-app **Owner Guide** at [`/guide`](src/app/guide/page.tsx) explains what Kirayedar does and how to start. It is linked from the top-right corner of every page.
 - **Deploying and restoring data:** [docs/BACKEND_SETUP.md](docs/BACKEND_SETUP.md)
 
 ---
@@ -67,14 +67,14 @@ One Next.js app holds both the website and the API, so they deploy together on V
 ## Project structure
 
 ```
-inncontrol-frontend/
+kirayedar/
 ├── src/
 │   ├── app/                         # Next.js App Router
 │   │   ├── (auth-route)/            # sign-in, sign-up, verify-otp, forgot-password
 │   │   ├── (private-route)/         # everything behind login (dashboard, properties/…)
 │   │   ├── (public-property-route)/ # tenant pages opened from QR codes
 │   │   ├── (public-route)/          # "/" (redirects to the dashboard or sign-in)
-│   │   ├── guide/                   # Owner Guide: why and how to use InnControl (public)
+│   │   ├── guide/                   # Owner Guide: why and how to use Kirayedar (public)
 │   │   └── api/[[...route]]/route.ts  # hands every /api/* request to the Hono app
 │   ├── server/                      # the backend
 │   │   ├── app.ts                   # Hono app: DB connect, login guard, routes, error format
@@ -101,8 +101,8 @@ inncontrol-frontend/
 1. **Clone and install**
 
    ```bash
-   git clone git@github.com:jaspreet6090/inncontrol-frontend.git
-   cd inncontrol-frontend
+   git clone git@github.com:jaspreet6090/kirayedar.git
+   cd kirayedar
    npm install
    ```
 
@@ -151,7 +151,7 @@ All of them are listed with notes in [.env.example](.env.example). Put real valu
 | Variable | Required | What it's for |
 |---|---|---|
 | `MONGODB_URI` | **Yes** | Atlas connection string |
-| `MONGODB_DB` | **Yes** | Database name inside the cluster (e.g. `inncontrol`) |
+| `MONGODB_DB` | **Yes** | Database name inside the cluster (e.g. `kirayedar`) |
 | `JWT_SECRET` | **Yes** | Signs login sessions; at least 32 characters |
 | `CRON_SECRET` | **Yes** | Protects `/api/cron/daily`; Vercel sends it automatically |
 | `NEXT_PUBLIC_HOSTED_URL` | **Yes** | The site's public address, used in bed QR codes, the mess-menu link and warden emails |
@@ -184,7 +184,7 @@ All of them are listed with notes in [.env.example](.env.example). Put real valu
 | URL | Page | Who can open it |
 |---|---|---|
 | `/` | Redirects to `/dashboard`, which sends signed-out visitors to `/sign-in` | Everyone |
-| `/guide` | **Owner Guide:** why InnControl, features, how to get started, FAQ | Everyone |
+| `/guide` | **Owner Guide:** why Kirayedar, features, how to get started, FAQ | Everyone |
 | `/sign-up` → `/verify-otp` | Create an owner account, confirm the emailed code | Signed-out visitors |
 | `/sign-in`, `/forgot-password` | Log in, reset a password with an emailed code | Signed-out visitors |
 | `/dashboard` | Overview across all your properties. With only one property, it opens that property's dashboard. | Owners, wardens |
@@ -452,7 +452,7 @@ The short version:
 1. Push to GitHub. The Vercel project builds from it.
 2. In Vercel → Settings → Environment Variables, add the variables from [.env.example](.env.example). Remove any old `NEXT_PUBLIC_API_BASE`.
 3. Deploy, then run the cron once.
-4. Custom domain: add `inncontrol.jaspreet.dev` in Vercel → Domains and a `CNAME inncontrol → cname.vercel-dns.com` record at your DNS provider.
+4. Custom domain: add `kirayedar.jaspreet.dev` in Vercel → Domains and a `CNAME kirayedar → cname.vercel-dns.com` record at your DNS provider.
 
 Full details, including restoring the database backup: [docs/BACKEND_SETUP.md](docs/BACKEND_SETUP.md).
 

@@ -98,7 +98,7 @@ export async function sendBulkMail(messages: OutgoingMail[]) {
     return { sent, failed };
   }
 
-  const from = process.env.MAIL_FROM || "InnControl <onboarding@resend.dev>";
+  const from = process.env.MAIL_FROM || "Kirayedar <onboarding@resend.dev>";
   for (let i = 0; i < messages.length; i += BATCH_SIZE) {
     const chunk = messages.slice(i, i + BATCH_SIZE);
     try {

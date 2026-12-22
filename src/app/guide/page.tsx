@@ -24,13 +24,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import GuideCta from "./_components/guide-cta";
 
 export const metadata: Metadata = {
-  title: "Owner Guide · InnControl",
+  title: "Owner Guide · Kirayedar",
   description:
-    "Why hostel, PG and flat owners use InnControl, what it does, and how to get started in five steps.",
+    "Why hostel, PG and flat owners use Kirayedar, what it does, and how to get started in five steps.",
 };
 
 const sections = [
-  { id: "why", label: "Why InnControl" },
+  { id: "why", label: "Why Kirayedar" },
   { id: "features", label: "Features" },
   { id: "get-started", label: "Get started" },
   { id: "rent", label: "How rent works" },
@@ -150,7 +150,7 @@ const steps: { title: string; text: string; where: string }[] = [
 const rentRules: { title: string; text: string }[] = [
   {
     title: "Monthly rent is automatic",
-    text: "Every morning InnControl adds the month's rent for tenants whose rent day is today. If a day is ever missed, it catches up the next morning. Nothing is charged twice.",
+    text: "Every morning Kirayedar adds the month's rent for tenants whose rent day is today. If a day is ever missed, it catches up the next morning. Nothing is charged twice.",
   },
   {
     title: "Balance = charges − payments",
@@ -175,7 +175,7 @@ const statuses = [
 const faqs: { q: string; a: string }[] = [
   {
     q: "Do I need to install anything?",
-    a: "No. InnControl runs in the browser on your phone, tablet or laptop. Your tenants don't install anything either: they scan the QR code on their bed.",
+    a: "No. Kirayedar runs in the browser on your phone, tablet or laptop. Your tenants don't install anything either: they scan the QR code on their bed.",
   },
   {
     q: "Can I manage more than one property?",
@@ -199,7 +199,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Can I get my accounts for a month or a year?",
-    a: "Yes. From Financial, choose a date range and InnControl emails you a PDF statement of payments, other income and expenses. You can also get a PDF of all outstanding dues.",
+    a: "Yes. From Financial, choose a date range and Kirayedar emails you a PDF statement of payments, other income and expenses. You can also get a PDF of all outstanding dues.",
   },
 ];
 
@@ -226,7 +226,7 @@ export default function GuidePage() {
             Run your hostel, PG or flats from one screen
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground text-pretty">
-            InnControl keeps your beds, tenants, rent, expenses and staff in one place. Rent is charged automatically on
+            Kirayedar keeps your beds, tenants, rent, expenses and staff in one place. Rent is charged automatically on
             each tenant&apos;s rent day, so you always know who has paid, who owes, and which beds are free.
           </p>
           <GuideCta className="mt-8" />
@@ -255,7 +255,7 @@ export default function GuidePage() {
       {/* Why */}
       <section id="why" className="container scroll-mt-20 pt-16">
         <SectionHeading
-          eyebrow="Why InnControl"
+          eyebrow="Why Kirayedar"
           title="Spend less time chasing rent and more time running your property"
           text="Built for owners who manage many beds, many tenants and a small team."
         />
